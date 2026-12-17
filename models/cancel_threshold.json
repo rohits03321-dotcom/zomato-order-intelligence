@@ -1,0 +1,10 @@
+{
+    "model": "LogisticRegression",
+    "threshold": 0.1,
+    "selection_method": "5-fold stratified out-of-fold predictions",
+    "random_state": 42,
+    "fn_cost_inr": 120,
+    "fp_cost_inr": 15,
+    "oof_cost_per_1000_orders_inr": 5632.838628762542,
+    "test_cost_per_1000_orders_inr": 5292.642140468227
+}

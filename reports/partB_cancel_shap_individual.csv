@@ -1,0 +1,10 @@
+order_type,test_row_index,cancellation_probability,feature,shap_contribution
+Highest Risk,2138,0.9372435212135315,num__distance_km,0.8737943172454834
+Highest Risk,2138,0.9372435212135315,cat__payment_mode_cod,0.6732228994369507
+Highest Risk,2138,0.9372435212135315,num__rider_load,0.4637610614299774
+Median Risk,223,0.24743503332138062,num__order_value_inr,-0.4355142414569855
+Median Risk,223,0.24743503332138062,cat__payment_mode_cod,-0.37184858322143555
+Median Risk,223,0.24743503332138062,num__distance_km,-0.2837257385253906
+Lowest Risk,2088,0.0118164774030447,num__order_value_inr,-1.5312844514846802
+Lowest Risk,2088,0.0118164774030447,num__rating,-0.6854932904243469
+Lowest Risk,2088,0.0118164774030447,num__distance_km,-0.4481758773326874

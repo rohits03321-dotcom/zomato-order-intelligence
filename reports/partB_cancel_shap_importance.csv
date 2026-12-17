@@ -1,0 +1,37 @@
+feature,mean_abs_shap
+num__rider_load,0.48192284
+num__order_value_inr,0.44921547
+num__distance_km,0.42389426
+cat__payment_mode_cod,0.3938369
+num__promo_used,0.23975421
+cat__weather_heavy_rain,0.13271333
+num__avg_prep_min,0.116212994
+num__prep_time_min,0.09979123
+num__rating,0.08391347
+num__items,0.067100994
+num__restaurant_frequency,0.06427
+num__hour,0.06309307
+num__price_tier,0.062624
+num__distance_rain_interaction,0.043895938
+cat__distance_band_long,0.039425682
+cat__payment_mode_upi,0.0390679
+cat__city_Mumbai,0.034740448
+num__hour_sin,0.0312895
+cat__payment_mode_card,0.0263923
+cat__weather_rain,0.025377996
+cat__payment_mode_wallet,0.022997674
+cat__distance_band_short,0.02212863
+cat__city_Delhi,0.022108413
+num__hour_cos,0.019549472
+cat__cuisine_Chinese,0.014987729
+cat__cuisine_South Indian,0.013356523
+cat__distance_band_medium,0.012131161
+cat__city_Pune,0.012075836
+cat__city_Hyderabad,0.010267399
+cat__cuisine_North Indian,0.0093187485
+cat__cuisine_Pizza,0.0086452775
+num__is_peak_hour,0.0077226018
+cat__cuisine_Desserts,0.0074571664
+cat__city_Bengaluru,0.0071603367
+cat__cuisine_Biryani,0.0063677644
+cat__weather_clear,0.0029615809
