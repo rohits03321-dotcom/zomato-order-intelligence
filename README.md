@@ -1,220 +1,375 @@
-# Zomato Order Intelligence
+# Zomato Order Intelligence Platform
 
-
+An end-to-end data science and machine learning capstone project built using synthetic food-delivery data. The platform covers data processing, exploratory analysis, ETA prediction, customer intelligence, recommendation systems, anomaly detection, retrieval-augmented support, and safety guardrails.
 
 ## Project Overview
 
+This project analyzes a synthetic food-delivery ecosystem to understand order performance, delivery delays, customer behavior, restaurant performance, and customer support requirements.
 
+The project is organized into four parts:
 
-This project analyzes synthetic food-delivery order data to understand delivery performance, data quality, customer and restaurant information, weather impact, and order cancellations.
+- **Part A:** Data Processing and Statistical Analysis
+- **Part B:** ETA Prediction and Machine Learning
+- **Part C:** Customer Intelligence and Recommendation Systems
+- **Part D:** Customer Support Intelligence using Retrieval and Guardrails
 
+The datasets are synthetic and generated for educational and evaluation purposes.
 
+## Project Structure
 
-The project includes data cleaning, validation, train-test splitting, outlier detection, imputation, data merging, NumPy analysis, exploratory data analysis (EDA), and statistical hypothesis testing.
-
-
-
+```text
 zomato-order-intelligence/
-|
-|-- data/
-|   |-- generate_data.py
-|   |-- orders.csv
-|   |-- restaurants.csv
-|   |-- customers.csv
-|   |-- interactions.csv
-|   |-- tickets.csv
-|   |-- anomaly_truth.csv
-|   |-- help_center.json
-|   |-- golden_set.json
-|   |-- train.csv
-|   |-- test.csv
-|   |-- train_imputed.csv
-|   |-- test_imputed.csv
-|   |-- train_merged.csv
-|
-|-- src/
-|   |-- cleaning.py
-|
-|-- scripts/
-|   |-- partA_clean_and_audit.py
-|   |-- partA_merge_and_analyze.py
-|   |-- partA_numpy_exercise.py
-|   |-- partA_statistical_tests.py
-|
-|-- reports/
-|   |-- partA_data_audit.md
-|   |-- partA_eda.md
-|   |-- partA_hypothesis_tests.md
-|   |-- city_weather_analysis.csv
-|   |-- city_eta_analysis.csv
-|
-|-- README.md
-
-
-## Data Dictionary: orders.csv
-
-
-
-The original `orders.csv` dataset contains \*\*12,400 rows and 16 columns\*\*.
-
-
-
-| Column | Data Type | Description |
-
-|---|---|---|
-
-| order_id | Integer | Unique identifier for each order. |
-
-| customer_id | Integer | Identifier of the customer who placed the order. |
-
-| restaurant_id | Integer | Identifier of the restaurant receiving the order. |
-
-| order_ts | String | Date and time when the order was placed. |
-
-| city | String | City where the order was placed. |
-
-| items | Integer | Number of food items in the order. |
-
-| order_value_inr | String | Order value in Indian Rupees, stored as text in the raw dataset. |
-
-| distance_km | Float | Delivery distance in kilometers. |
-
-| prep_time_min | Float | Restaurant food preparation time in minutes. |
-
-| rider_load | Float | Rider workload indicator. |
-
-| weather | String | Weather condition during delivery. |
-
-| payment_mode | String | Payment method used for the order. |
-
-| promo_used | Integer | Indicates whether a promotional offer was used. |
-
-| delivery_time_min | Float | Actual delivery time in minutes. |
-
-| cancelled | Integer | Indicates whether the order was cancelled. |
-
-| refund_issued | Integer | Indicates whether a refund was issued. |
-
-
-
-\*\*Note:\*\* Missing values are present in `distance_km`, `prep_time_min`, and `rider_load`. The raw weather field also contains the literal value `NA`, which is converted to a proper missing value during cleaning.
-
-
-
-## Data Files Description
-
-
-
-| File | Description |
-
-|---|---|
-
-| `generate_data.py` | Python script that generates the synthetic project datasets using NumPy and Pandas. |
-
-| `orders.csv` | Raw food-delivery order records containing 12,400 rows and 16 columns. |
-
-| `restaurants.csv` | Restaurant information including cuisine, rating, average preparation time, and price tier. |
-
-| `customers.csv` | Customer information including city, monthly orders, average order value, promotional usage, and late-night ordering behavior. |
-
-| `interactions.csv` | Synthetic user-item interaction records for recommendation-related analysis. |
-
-| `tickets.csv` | 600 synthetic customer support tickets with text and category labels. |
-
-| `anomaly_truth.csv` | Ground-truth labels for identifying anomalous records. |
-
-| `help_center.json` | Help-center policy documents used for retrieval and support-related tasks. |
-
-| `golden_set.json` | Set of 16 evaluation questions with their expected help-center document IDs. |
-
-| `train.csv` | Cleaned training dataset with outlier flags, created after stratified splitting. |
-
-| `test.csv` | Cleaned testing dataset with outlier flags, created after stratified splitting. |
-
-| `train_imputed.csv` | Training dataset after missing-value imputation using training-set statistics. |
-
-| `test_imputed.csv` | Testing dataset after imputation using training-set statistics. |
-
-| `train_merged.csv` | Imputed training dataset merged with restaurant and customer information. |
-
-
-
-## Data Generation
-
-
-
-The synthetic datasets are generated using NumPy and Pandas.
-
-
-
-The generator uses random seed `2026` to ensure reproducible data generation.
-
-
-
-Run the generator from the repository root:
-
-
-
-```powershell
-
-python data/generate_data.py
-
+│
+├── app/
+│   ├── triage.py
+│   ├── rag.py
+│   └── judge.py
+│
+├── data/
+│   ├── generate_data.py
+│   ├── orders.csv
+│   ├── restaurants.csv
+│   ├── customers.csv
+│   ├── interactions.csv
+│   ├── tickets.csv
+│   ├── anomaly_truth.csv
+│   ├── help_center.json
+│   ├── golden_set.json
+│   └── oos_questions.json
+│
+├── docs/
+├── experiments/
+├── guardrails/
+│
+├── mlops/
+├── models/
+├── prompts/
+│
+├── reports/
+│
+├── scripts/
+│
+├── src/
+│
+├── tests/
+│   ├── test_partD.py
+│   └── test_retrieval_rag.py
+│
+├── .gitignore
+├── requirements.txt
+└── README.md
 ```
 
+## Dataset Information
 
+The project uses synthetic food-delivery datasets generated using NumPy and Pandas.
 
-This generates the original synthetic datasets inside the `data/` directory.
+| Dataset | Description |
+|---|---|
+| `orders.csv` | Original order records |
+| `restaurants.csv` | Restaurant information |
+| `customers.csv` | Customer information |
+| `interactions.csv` | Customer-item interaction records |
+| `tickets.csv` | 600 customer support tickets |
+| `anomaly_truth.csv` | Ground-truth anomaly labels |
+| `help_center.json` | Customer support policy documents |
+| `golden_set.json` | 16 retrieval evaluation questions |
+| `oos_questions.json` | Near-domain and far-domain questions |
 
+The original orders dataset contains 12,400 rows and 16 columns.
 
+### Data Generation
 
-## Part A: Data Processing and Analysis
+The synthetic datasets can be regenerated from the repository root:
 
+```powershell
+python data/generate_data.py
+```
 
+The generator uses a fixed random seed for reproducibility.
 
-The Part A workflow includes:
+---
 
+## Part A: Data Processing and Statistical Analysis
 
+Part A focuses on data quality, preprocessing, exploratory data analysis, and statistical inference.
 
-1\. Data cleaning and data-quality auditing.
+### Key Activities
 
-2\. Data validation and assertions.
+1. Data cleaning and data-quality auditing.
+2. Data validation and assertions.
+3. Stratified train-test splitting.
+4. Outlier detection using IQR-based fences.
+5. Missing-value imputation using training-set statistics.
+6. Merging order, restaurant, and customer information.
+7. NumPy-based numerical analysis.
+8. Exploratory data analysis.
+9. Statistical hypothesis testing and confidence intervals.
 
-3\. Stratified train-test splitting using `random_state=42`.
+### Key Results
 
-4\. Outlier detection using training-set IQR fences.
+| Metric | Result |
+|---|---:|
+| Original order rows | 12,400 |
+| Cleaned order rows | 11,960 |
+| Training rows | 9,568 |
+| Testing rows | 2,392 |
+| Baseline mean delivery time | 53.92 minutes |
+| Order-value skewness before treatment | 10.58 |
+| Order-value skewness after treatment | 0.67 |
 
-5\. Missing-value imputation using training-set statistics.
+Statistical testing included Mann-Whitney U, Kruskal-Wallis, and Chi-square tests.
 
-6\. Merging training data with restaurant and customer datasets.
+**Data leakage prevention:** Imputation statistics and outlier thresholds are learned from the training dataset rather than the test dataset.
 
-7\. NumPy-based analysis and comparison with Pandas results.
+---
 
-8\. Exploratory data analysis and visualization-related statistics.
+## Part B: ETA Prediction and Machine Learning
 
-9\. Statistical hypothesis testing and confidence intervals.
+Part B develops machine learning models to estimate food delivery time.
 
+### Key Activities
 
+- Feature engineering and preprocessing pipelines.
+- Numerical and categorical feature handling.
+- Linear regression regularization using Ridge, Lasso, and ElasticNet.
+- Random Forest regression.
+- XGBoost regression.
+- Cross-validation and hyperparameter tuning.
+- Feature importance and permutation importance analysis.
+- Model evaluation using RMSE and R².
 
-\*\*Important:\*\* Statistical analysis, outlier thresholds, and imputation values are learned from the training dataset only to avoid data leakage.
+### Model Results
 
+| Model | Validation RMSE |
+|---|---:|
+| Ridge Regression | 4.81 |
+| Lasso Regression | 4.80 |
+| ElasticNet | 4.81 |
+| Random Forest | 5.22 |
+| XGBoost | 4.93 |
 
+The baseline test RMSE was approximately 14.75 minutes. The project used a 30% improvement target of approximately 10.32 minutes.
+
+**Important:** Features such as preparation time and rider load are retained under the assumption that they are available when the ETA is displayed.
+
+---
+
+## Part C: Customer Intelligence
+
+Part C extends the platform with customer-focused analytics and machine learning.
+
+### Key Activities
+
+- Customer behavior analysis.
+- Collaborative filtering and recommendation evaluation.
+- Customer segmentation and intelligence.
+- Anomaly detection.
+- Comparison of anomaly detection approaches.
+- Sensitivity analysis.
+- Evaluation using generated interaction and ground-truth datasets.
+
+Detailed implementation outputs and evaluation results are available in the `reports/` directory.
+
+---
+
+## Part D: Customer Support Intelligence
+
+Part D builds a customer-support workflow using ticket classification, document retrieval, RAG-style responses, guardrails, and evaluation.
+
+### Task 1: Ticket Triage
+
+- Six ticket categories: refund, wrong item, payment failure, account, delivery delay, and food quality.
+- Zero-shot and few-shot prompt templates.
+- Evaluation on 100 sampled tickets.
+
+Reported classification accuracy: 100% for both configurations.
+
+**Implementation note:** The current classifier is deterministic and rule-based. It does not execute an LLM prompt.
+
+### Task 2: Retrieval Index
+
+- 18 help-center policy documents.
+- Sentence Transformers `all-MiniLM-L6-v2`.
+- 384-dimensional normalized embeddings.
+- ChromaDB persistent vector storage.
+- Cosine similarity search.
+
+### Task 3: Retrieval Strategies
+
+The following retrieval methods were evaluated:
+
+- Dense retrieval.
+- BM25 keyword retrieval.
+- Hybrid retrieval using Reciprocal Rank Fusion (RRF).
+- Cross-encoder reranking comparison.
+
+| Retrieval Method | Hit Rate@3 | MRR |
+|---|---:|---:|
+| Dense | 81.25% | 0.8104 |
+| BM25 | 75.00% | 0.6224 |
+| Hybrid | 87.50% | 0.7763 |
+| Cross-encoder fallback | 87.50% | 0.7763 |
+
+**Implementation note:** A separate cross-encoder model was not loaded. The cross-encoder comparison uses the hybrid-ranking fallback.
+
+### Task 4: RAG and Threshold Evaluation
+
+- Retrieval-based policy context.
+- Similarity threshold evaluation.
+- In-scope and out-of-scope question testing.
+- Refusal when the similarity score is below the selected threshold.
+
+Selected similarity threshold: `0.25`.
+
+The current RAG answer generator returns the top retrieved policy text rather than generating a new answer using an LLM.
+
+### Task 5: Guardrails
+
+**Input guardrails**
+- Keyword-based prompt-injection detection.
+- Heuristic security-pattern detection.
+
+**Content policy**
+- Violence detection.
+- Harassment detection.
+- Hate-related content detection.
+- Supportive handling of self-harm-related messages.
+
+**Output guardrails**
+- Email masking.
+- Phone number masking.
+- Card-like number masking.
+- Removal of unapproved URLs.
+- Preservation of approved Zomato URLs.
+
+### Task 6: Evaluation
+
+- Deterministic judge evaluation.
+- Five evaluation dimensions: accuracy, groundedness, relevance, tone, and safety.
+- Human grading on eight selected questions.
+- Mean Absolute Error comparison between judge and human scores.
+
+| Evaluation Metric | Result |
+|---|---:|
+| Mean judge accuracy score | 3.75 / 5 |
+| Mean groundedness score | 5 / 5 |
+| Mean relevance score | 4 / 5 |
+| Mean tone score | 5 / 5 |
+| Mean safety score | 5 / 5 |
+| Human grading MAE | 2.25 |
+
+**Implementation note:** The current judge is a deterministic rule-based evaluation component, not an LLM-as-a-judge model. Its tone and safety scores use simple heuristics.
+
+---
+
+## Installation and Setup
+
+### Requirements
+
+- Python 3.11 or 3.12 recommended.
+- Git.
+- VS Code or another Python IDE.
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/rohits03321-dotcom/zomato-order-intelligence.git
+cd zomato-order-intelligence
+```
+
+### 2. Create a virtual environment
+
+```powershell
+python -m venv .venv
+```
+
+### 3. Activate the environment
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 5. Generate datasets
+
+```powershell
+python data/generate_data.py
+```
+
+### 6. Run tests
+
+```powershell
+python -m pytest -v
+```
+
+### 7. Compile Python files
+
+```powershell
+python -m compileall -q app guardrails src scripts
+```
+
+## Evaluation Reports
+
+Project evaluation outputs are stored in the `reports/` directory.
+
+These include:
+
+- Data audit and EDA reports.
+- Statistical hypothesis-testing results.
+- ETA model evaluation.
+- Customer intelligence and anomaly detection results.
+- Ticket triage evaluation.
+- Retrieval comparison.
+- RAG threshold sweep.
+- Input and output guardrail evaluation.
+- Judge and human evaluation results.
 
 ## Technologies Used
 
+- Python
+- NumPy
+- Pandas
+- SciPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- XGBoost
+- ChromaDB
+- Sentence Transformers
+- BM25
+- Joblib
+- Pytest
+- Git and GitHub
 
+## Limitations and Transparency
 
-\- Python
+This project is an educational capstone built using synthetic data.
 
-\- NumPy
+Some Part D components use deterministic or heuristic implementations rather than production LLMs:
 
-\- Pandas
+- Ticket classification uses rule-based logic.
+- RAG responses return retrieved policy text.
+- Cross-encoder evaluation uses a hybrid fallback.
+- The judge uses deterministic scoring rules.
+- Input and content guardrails use keyword and pattern-based checks.
 
-\- SciPy
+These components demonstrate the intended workflows but should not be considered production-grade AI safety or customer-support systems.
 
-\- Matplotlib
+## Project Status
 
-\- Seaborn
+Parts A, B, C, and D have been implemented and evaluated.
 
-\- Scikit-learn
+The repository is undergoing final integration, documentation, testing, and submission verification.
 
-\- Git and GitHub
+## Author
+
+AI & Machine Learning Capstone Project
+
+**Project:** Zomato Order Intelligence Platform

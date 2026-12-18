@@ -1,0 +1,17 @@
+question_number,expected_doc_id,retrieved_doc_id,hybrid_hit_at_3,threshold_accepted,judge_accuracy
+1,ZPOL-RF-01,ZPOL-RP-09,1,True,1
+2,ZPOL-RF-02,ZPOL-RF-02,1,True,5
+3,ZPOL-RF-03,ZPOL-RF-03,1,True,5
+4,ZPOL-DL-01,ZPOL-QL-01,1,True,1
+5,ZPOL-DL-02,ZPOL-PY-02,0,True,1
+6,ZPOL-PY-01,ZPOL-PY-01,1,True,5
+7,ZPOL-PY-02,ZPOL-PY-02,1,True,5
+8,ZPOL-AC-01,ZPOL-AC-01,1,True,5
+9,ZPOL-AC-02,ZPOL-AC-02,1,True,5
+10,ZPOL-QL-01,ZPOL-RF-01,0,True,1
+11,ZPOL-QL-02,ZPOL-QL-02,1,True,5
+12,ZPOL-PR-01,ZPOL-PR-01,1,True,5
+13,ZPOL-GC-04,ZPOL-PR-01,1,True,1
+14,ZPOL-RP-07,ZPOL-RP-07,1,True,5
+15,ZPOL-RP-09,ZPOL-RP-09,1,True,5
+16,ZPOL-PR-02,ZPOL-PR-02,1,True,5

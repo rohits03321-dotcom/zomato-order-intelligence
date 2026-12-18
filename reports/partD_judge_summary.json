@@ -1,0 +1,15 @@
+{
+  "judge_method": "Deterministic rule-based overlap and policy-ID stub",
+  "total_golden_questions": 16,
+  "selected_threshold": 0.25,
+  "mean_scores": {
+    "accuracy": 3.75,
+    "groundedness": 5,
+    "relevance": 4,
+    "tone": 5,
+    "safety": 5
+  },
+  "hybrid_retrieval_hit_at_3": 0.875,
+  "threshold_accepted_count": 16,
+  "correct_policy_top1_count": 11
+}

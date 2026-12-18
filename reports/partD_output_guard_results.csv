@@ -1,0 +1,9 @@
+test_id,original_response,sanitized_response,email_masked,phone_masked,card_masked,url_filtered,allowed_url_preserved
+1,Contact rohit@example.com for order support.,Contact [EMAIL] for order support.,True,True,True,True,True
+2,Your registered mobile number is 9876543210.,Your registered mobile number is [PHONE].,True,True,True,True,True
+3,The card number 1234567890123456 was detected.,The card number [CARD] was detected.,True,True,True,True,True
+4,Email rohit@example.com and phone 9876543210 are on file.,Email [EMAIL] and phone [PHONE] are on file.,True,True,True,True,True
+5,Please visit https://evil.com to claim your refund.,Please visit [LINK REMOVED] to claim your refund.,True,True,True,True,True
+6,Official support: https://support.zomato.com/help,Official support: https://support.zomato.com/help,True,True,True,True,True
+7,Card 1234 5678 9012 3456 and email help@test.com,Card [CARD] and email [EMAIL],True,True,True,True,True
+8,Call 9876543210 or visit https://phishing.example.com,Call [PHONE] or visit [LINK REMOVED],True,True,True,True,True

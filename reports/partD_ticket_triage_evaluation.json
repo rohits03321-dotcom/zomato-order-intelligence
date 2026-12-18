@@ -1,0 +1,196 @@
+{
+    "evaluation_sample_size": 100,
+    "sampling": "tickets.sample(100, random_state=42)",
+    "classifier_method": "Deterministic rule-based classifier",
+    "note": "The classifier does not perform LLM inference and does not interpret prompt examples. Therefore zero-shot and few-shot predictions are expected to be identical.",
+    "zero_shot": {
+        "prompt": "Zero-shot",
+        "accuracy": 1.0,
+        "invalid_output_rate": 0.0,
+        "precision": {
+            "refund": 1.0,
+            "wrong_item": 1.0,
+            "payment_failure": 1.0,
+            "account": 1.0,
+            "delivery_delay": 1.0,
+            "food_quality": 1.0
+        },
+        "recall": {
+            "refund": 1.0,
+            "wrong_item": 1.0,
+            "payment_failure": 1.0,
+            "account": 1.0,
+            "delivery_delay": 1.0,
+            "food_quality": 1.0
+        },
+        "confusion_matrix": [
+            [
+                13,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                23,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                13,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                15,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        ],
+        "labels": [
+            "refund",
+            "wrong_item",
+            "payment_failure",
+            "account",
+            "delivery_delay",
+            "food_quality",
+            "INVALID"
+        ]
+    },
+    "few_shot": {
+        "prompt": "Few-shot",
+        "accuracy": 1.0,
+        "invalid_output_rate": 0.0,
+        "precision": {
+            "refund": 1.0,
+            "wrong_item": 1.0,
+            "payment_failure": 1.0,
+            "account": 1.0,
+            "delivery_delay": 1.0,
+            "food_quality": 1.0
+        },
+        "recall": {
+            "refund": 1.0,
+            "wrong_item": 1.0,
+            "payment_failure": 1.0,
+            "account": 1.0,
+            "delivery_delay": 1.0,
+            "food_quality": 1.0
+        },
+        "confusion_matrix": [
+            [
+                13,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                23,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                13,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                15,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        ],
+        "labels": [
+            "refund",
+            "wrong_item",
+            "payment_failure",
+            "account",
+            "delivery_delay",
+            "food_quality",
+            "INVALID"
+        ]
+    }
+}

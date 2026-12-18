@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 .venv312/
 
+
+# Generated vector database
+chroma_store/

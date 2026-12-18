@@ -1,0 +1,9 @@
+﻿question_number,question,expected_doc_id,retrieved_doc_id,assistant_answer,judge_accuracy,human_accuracy,human_reason,absolute_difference
+1,"I never received the paneer roll I paid for, can I get compensated?",ZPOL-RF-01,ZPOL-RP-09,ZPOL-RP-09: Restaurant partners are paid out every Tuesday for orders completed in the previous week.,1,1,,0.0
+2,How long until my cancelled order's money comes back?,ZPOL-RF-02,ZPOL-RF-02,ZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.,5,5,,0.0
+4,"My food came 40 minutes later than promised, do I get anything?",ZPOL-DL-01,ZPOL-QL-01,ZPOL-QL-01: Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.,1,3,,2.0
+5,The delivery partner is not picking up calls,ZPOL-DL-02,ZPOL-PY-02,"ZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.",1,5,,4.0
+6,UPI debited my bank but there is no order in the app,ZPOL-PY-01,ZPOL-PY-01,"ZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",5,1,,4.0
+8,I want all my personal data erased,ZPOL-AC-01,ZPOL-AC-01,ZPOL-AC-01: An account deletion request is completed within 30 days; only invoices required by law are retained.,5,1,,4.0
+10,"The dal was spoiled, until when can I complain?",ZPOL-QL-01,ZPOL-RF-01,ZPOL-RF-01: Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.,1,1,,0.0
+16,Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?,ZPOL-PR-02,ZPOL-PR-02,ZPOL-PR-02: Gold members get free delivery on orders above INR 199 within 5 km of the restaurant.,5,1,,4.0

@@ -1,0 +1,16 @@
+{
+    "human_evaluated_questions": 8,
+    "mean_absolute_error": 2.25,
+    "within_one_point_count": 3,
+    "within_one_point_percentage": 37.5,
+    "human_ratings": {
+        "1": 1,
+        "2": 5,
+        "4": 3,
+        "5": 5,
+        "6": 1,
+        "8": 1,
+        "10": 1,
+        "16": 1
+    }
+}

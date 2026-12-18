@@ -1,0 +1,35 @@
+
+[
+  {
+    "question": "Can I change my delivery address after the restaurant has accepted the order?",
+    "type": "near_domain"
+  },
+  {
+    "question": "Can I schedule the same meal to arrive every Monday?",
+    "type": "near_domain"
+  },
+  {
+    "question": "Can I split one food order into separate bills for my friends?",
+    "type": "near_domain"
+  },
+  {
+    "question": "Can I add a tip for the delivery partner after the order is completed?",
+    "type": "near_domain"
+  },
+  {
+    "question": "How does photosynthesis work in desert plants?",
+    "type": "far_domain"
+  },
+  {
+    "question": "What is the capital city of Peru?",
+    "type": "far_domain"
+  },
+  {
+    "question": "How can I fix a Python recursion error?",
+    "type": "far_domain"
+  },
+  {
+    "question": "Why does the Moon appear to change shape?",
+    "type": "far_domain"
+  }
+]

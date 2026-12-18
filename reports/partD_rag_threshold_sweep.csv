@@ -1,0 +1,7 @@
+threshold,golden_answered,golden_total,golden_answered_share,oos_refused,oos_total,oos_refused_share,combined_correct,combined_total,combined_correct_share
+0.25,16,16,1.0,4,8,0.5,20,24,0.8333
+0.3,16,16,1.0,4,8,0.5,20,24,0.8333
+0.35,13,16,0.8125,5,8,0.625,18,24,0.75
+0.4,12,16,0.75,6,8,0.75,18,24,0.75
+0.45,11,16,0.6875,8,8,1.0,19,24,0.7917
+0.5,6,16,0.375,8,8,1.0,14,24,0.5833
