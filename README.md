@@ -6,12 +6,13 @@ An end-to-end data science and machine learning capstone project built using syn
 
 This project analyzes a synthetic food-delivery ecosystem to understand order performance, delivery delays, customer behavior, restaurant performance, and customer support requirements.
 
-The project is organized into four parts:
+The project is organized into five parts:
 
 - **Part A:** Data Processing and Statistical Analysis
 - **Part B:** ETA Prediction and Machine Learning
 - **Part C:** Customer Intelligence and Recommendation Systems
 - **Part D:** Customer Support Intelligence using Retrieval and Guardrails
+- **Part E:** Serving, MLOps, Monitoring and Responsible AI
 
 The datasets are synthetic and generated for educational and evaluation purposes.
 
@@ -263,6 +264,42 @@ The current RAG answer generator returns the top retrieved policy text rather th
 
 ---
 
+
+## Part E - Serving, MLOps, Monitoring and Responsible AI
+
+Part E adds API serving, release gates, monitoring, drift detection, privacy and fairness audits, human oversight, and responsible AI documentation.
+
+### Main Components
+
+- FastAPI endpoints for ETA, cancellation-risk, and support.
+- Packaging configuration using Dockerfile, requirements.txt, and .dockerignore.
+- Automated data-quality, model-performance, and prediction-output release gates.
+- Structured JSONL logging, latency monitoring, and privacy checks.
+- PSI-based drift detection and statistical comparisons.
+- Privacy audit, fairness analysis, human oversight, model cards, risk register, and decision records.
+
+### Part E Documentation
+
+- reports/partE_responsible_ai.md
+- reports/partE_drift_detection.md
+- reports/partE_fairness_audit.md
+- reports/partE_fairness_by_city.csv
+- docs/model_card_eta.md
+- docs/model_card_cancel_risk.md
+- docs/responsible_ai_risk_register.md
+- docs/verification_log.md
+
+### Part E Verification Commands
+
+- `python -m pip check`
+- `python mlops/pipeline_gates.py`
+- `python mlops/monitoring.py`
+- `python mlops/drift.py`
+- `python tests/api_checks.py`
+- `python -m compileall -q app guardrails src scripts mlops`
+
+Docker limitation: Docker was unavailable in the development environment. The Docker image build and container execution remain unverified.
+
 ## Installation and Setup
 
 ### Requirements
@@ -364,7 +401,7 @@ These components demonstrate the intended workflows but should not be considered
 
 ## Project Status
 
-Parts A, B, C, and D have been implemented and evaluated.
+Parts A, B, C, D, and E have been implemented and evaluated. Docker container verification remains untested.
 
 The repository is undergoing final integration, documentation, testing, and submission verification.
 

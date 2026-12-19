@@ -1,4 +1,4 @@
-.venv/
+﻿.venv/
 __pycache__/
 *.py[cod]
 .env
@@ -9,3 +9,12 @@ __pycache__/
 
 # Generated vector database
 chroma_store/
+
+# Runtime logs
+logs/
+*.log
+
+# Generated prediction logs
+predictions.jsonl
+
+# Docker
